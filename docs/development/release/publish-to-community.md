@@ -34,6 +34,70 @@ The skill's `SKILL.md` defines the exact workflow: inspect the project, prepare 
 - **Cover**: a representative JPEG / PNG / WebP image (<= 10 MiB).
 - **Source**: the public HTTPS Git page for the firmware repository — GitHub, Gitee, GitLab, Codeberg, or another publicly reachable HTTPS Git repository page. A fork owner publishes from their fork's source page, resolved from `git remote -v`.
 
+## Admission, versioning, and updates
+
+### Admission: what belongs in the community
+
+- It must be a **complete, independently runnable firmware**: flashed from `0x0`
+  it boots and completes the core flow it claims.
+- It must have **its own UI**. Reusing the repository demo menu or the template
+  home screen is not allowed; reusing the BSP and non-UI logic is.
+- It must pass `./tools/validate.sh --firmware`.
+- Three kinds may be published; say which one it is in the description:
+  - **Play** — has a goal and an end condition (game, reviewer, timer);
+  - **Tool** — solves one concrete problem (hardware self-check, font probe, radio);
+  - **Showcase** — content first (identity card, gallery).
+
+Categories and tags follow the options offered by the community site's publish
+form; this document does not maintain a category list.
+
+### Version identifier
+
+Every published application carries a **version identifier**. It means "which
+release of this content this is", not "how good it is".
+
+Default convention (recommended for new applications):
+
+| Change | Identifier | Meaning |
+| --- | --- | --- |
+| New content under the same rules | major +1: `v1` → `v2` | The rules are unchanged; the content set was replaced |
+| Improvement or fix on one release | minor +1: `v2` → `v2.1` | Rules and content unchanged; only experience, performance, or defects |
+
+Applications may define their own scheme (for example `v2026.03`, `season-3`)
+provided that all of the following hold:
+
+1. it is **monotonic and comparable** — any later release sorts after every
+   earlier one, and the ordering rule is fixed in the application README;
+2. it is **documented in the application README** under a "version scheme" section;
+3. the **release notes state the kind** — whether the release is a content
+   refresh or an improvement, not both in one sentence.
+
+The community identifier and the Git tag should match where practical but are
+not required to: action B uses the tag as the Git release version, while an
+application with a custom identifier may keep semantic tags and map them in its
+release notes.
+
+Examples:
+
+- `slowly`: `v1` first word list → `v2` a new word list (same rules) → `v2.1` fixes a paging defect
+- `hardware-quest`: `v1` first release → `v1.1` improves the audio loopback check
+
+### Updating a published entry
+
+- A new version **republishes the same entry with the new firmware**; do not
+  create a second entry.
+- Release notes are mandatory and must state "content refresh" or "improvement".
+- The identifier increases following the rule above.
+- A defect-fix release does not require rewriting the description or the cover.
+
+### Withdrawing a release
+
+- Withdraw the release from the site immediately if it cannot boot or corrupts
+  device data.
+- Record the cause and the fixing release in the application README.
+- Do not delete the published Git tag or the archive record; keep the history
+  traceable.
+
 ## Safety and boundaries
 
 - Upload only to `https://ai-passport.folotoy.cn`. Publishing and updating are external mutations.

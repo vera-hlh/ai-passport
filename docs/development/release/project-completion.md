@@ -111,6 +111,12 @@ collecting them again:
 - Source address: the HTTPS Git page the developer submitted, resolved from
   `git remote -v`.
 - Firmware path / merged `.bin`.
+- Category (chosen from the community site's existing categories; the repository
+  does not maintain its own list).
+- Tags (optional, used for on-site search).
+- Version identifier (see [Admission, versioning, and updates](publish-to-community.md#admission-versioning-and-updates)).
+- Release notes (optional for a first release; mandatory for an update, and it
+  must state whether the release is a content refresh or an improvement).
 
 At execution, reuse the profile where it was already collected. If the profile
 was not collected, fetch the values through the relevant action skill.
