@@ -6,8 +6,6 @@
 
 #include "bsp_battery.h"
 #include "bsp_display.h"
-#include "demo_menu.h"
-#include "font_probe.h"
 #include "pq_fonts.h"
 #include "pq_ui.h"
 #include "power.h"
@@ -24,7 +22,7 @@
 
 static const char *TAG = "pq_home";
 
-#define ENTRY_COUNT 5
+#define ENTRY_COUNT 3
 #define ROW_Y0 124
 #define ROW_STEP 32
 #define ROW_H 32      /* 行高 = 文字行高 + 上下各 4 px，选中框才不会压字 */
@@ -39,8 +37,6 @@ static const home_entry_t ENTRIES[ENTRY_COUNT] = {
     { PQ_TXT_SELF_CHECK, NULL },
     { PQ_TXT_FOCUS, NULL },
     { PQ_TXT_REPORT, NULL },
-    { PQ_TXT_FONT_PROBE, "M1" },
-    { PQ_TXT_LEGACY, NULL },
 };
 
 static lv_obj_t *s_page;
@@ -220,14 +216,6 @@ void app_home_handle_key(bsp_btn_t btn, bsp_btn_ev_t ev)
             case 2:
                 goto_other_page();
                 report_open();
-                break;
-            case 3:
-                goto_other_page();
-                font_probe_open();
-                break;
-            case 4:
-                goto_other_page();
-                demo_menu_show();
                 break;
             default:
                 break;

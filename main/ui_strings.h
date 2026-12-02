@@ -119,6 +119,8 @@
 #define PQ_TXT_WAIT_PHONE    "等待手机连接"
 #define PQ_TXT_AP_SSID       "热点 PQ-Setup"
 #define PQ_TXT_OPEN_BROWSER  "手机浏览器打开"
+#define PQ_TXT_AUTO_OPEN     "连上热点会自动弹页"
+#define PQ_TXT_OR_MANUAL     "或手动打开"
 #define PQ_TXT_CONNECTING    "连接中"
 #define PQ_TXT_CONNECTED     "已连接"
 #define PQ_TXT_CONNECT_FAILED "连接失败"

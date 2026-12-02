@@ -123,8 +123,9 @@ static void refresh(void)
                     lv_label_set_text_fmt(s_detail, "%s\n%s\nhttp://192.168.4.1%s",
                                           PQ_TXT_SUBMIT_HINT, PQ_TXT_AP_SSID, last);
                 } else {
-                    lv_label_set_text_fmt(s_detail, "%s\n%s\nhttp://192.168.4.1%s",
-                                          PQ_TXT_AP_SSID, PQ_TXT_OPEN_BROWSER, last);
+                    lv_label_set_text_fmt(s_detail, "%s\n%s\n%s 192.168.4.1%s",
+                                          PQ_TXT_AUTO_OPEN, PQ_TXT_AP_SSID,
+                                          PQ_TXT_OR_MANUAL, last);
                 }
             }
             break;
