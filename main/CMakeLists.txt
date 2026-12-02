@@ -14,6 +14,7 @@ idf_component_register(
          "power.c"
          "power_state.c"
          "pq_ui.c"
+         "screenshot.c"
          "app_home.c"
          "quest.c"
          "font_probe.c"

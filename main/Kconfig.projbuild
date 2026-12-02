@@ -1,0 +1,11 @@
+menu "Passport Quest"
+
+    config PQ_SCREENSHOT
+        bool "Enable the serial screenshot command (diagnostic)"
+        default n
+        help
+            允许通过 USB 串口发送 "SHOT" 获取当前画面（协议见 main/screenshot.c）。
+            这是开发/发布素材用的诊断功能：只读显存、不写设备、不含任何密钥，
+            但会长期占用一个任务并接管控制台输入。发布固件应保持关闭。
+
+endmenu

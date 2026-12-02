@@ -15,6 +15,12 @@ static lv_display_t *s_disp;
 static bool s_port_initialized;
 static bool s_port_init_failed;
 
+// 可选钩子：应用实现它就能拿到每一块“已做圆角处理、尚未字节交换”的 RGB565 像素，
+// 用于串口截屏等调试功能。BSP 不依赖任何应用代码，未实现时指针为空。
+__attribute__((weak)) void bsp_display_capture_hook(const lv_area_t *area,
+                                                    const uint16_t *pixels,
+                                                    uint32_t stride_bytes);
+
 static void rounded_flush_event(lv_event_t *event)
 {
     lv_display_t *disp = lv_event_get_target(event);
@@ -51,6 +57,10 @@ static void rounded_flush_event(lv_event_t *event)
         }
     }
 
+    if (bsp_display_capture_hook) {
+        bsp_display_capture_hook(area, (const uint16_t *)draw_buf->data,
+                                 draw_buf->header.stride);
+    }
 }
 
 lv_display_t *bsp_lvgl_init(void) {

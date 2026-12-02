@@ -17,6 +17,9 @@
 #include "font_probe.h"
 #include "key_guard.h"
 #include "power.h"
+#if CONFIG_PQ_SCREENSHOT
+#include "screenshot.h"
+#endif
 #include "quest.h"
 #include "report.h"
 #include "focus.h"
@@ -356,6 +359,9 @@ void app_main(void) {
         }
         bsp_lvgl_unlock();
         s_input_ready = true;
+#if CONFIG_PQ_SCREENSHOT
+        pq_shot_init();
+#endif
     }
 
     ESP_LOGI(TAG, "就绪:Display=%d Button=%d Audio=%d Battery=%d",
