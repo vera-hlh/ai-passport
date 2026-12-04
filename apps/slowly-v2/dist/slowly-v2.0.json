@@ -1,0 +1,33 @@
+{
+  "app": "Slowly",
+  "edition": "v2",
+  "revision": "0",
+  "version": "v2.0",
+  "word_count": 200,
+  "built_at": "2026-12-05T01:56:48.8158776+08:00",
+  "audio": {
+    "english": "en-US-GuyNeural +0%, 16 kHz IMA ADPCM",
+    "chinese": "zh-CN-YunyangNeural -10%, 16 kHz IMA ADPCM"
+  },
+  "app_only": {
+    "file": "slowly-v2.0-app.bin",
+    "flash_offset": "0x10000",
+    "size": 2507984,
+    "sha256": "9174B32B50550A0B954948318477E803559C61E6DECDDEB6EBDA5EDE1F26B5AE",
+    "note": "只刷 app 分区，保留 NVS/进度；不包含中文语音，需 storage 已刷"
+  },
+  "full": {
+    "file": "slowly-v2.0-full.bin",
+    "flash_offset": "0x0",
+    "size": 6220691,
+    "sha256": "713D0C47DDD3F6768620A5C9A1F2806DC2DC552C20B5FD2CA099056CD4A25153",
+    "note": "社区发布使用；首次安装或语音更新刷这个，包含中文语音"
+  },
+  "storage": {
+    "file": "slowly-v2.0-storage.bin",
+    "flash_offset": "0x400000",
+    "size": 2026387,
+    "sha256": "3F0C46CCA6D28F062AB9D66DF6626A2A171277A85AAE1E50B8B2245CC84BF474",
+    "note": "仅配合 app-only；单独刷不会让 app 启动"
+  }
+}

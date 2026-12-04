@@ -1,0 +1,5 @@
+1. Turn on and press any key. One word appears at a time; ↑ plays it, OK pauses, and a long OK opens settings.
+2. To self-test, press ↓ to let the screen rest. When the alarm rings, press any key to start three steps: read the word, say the meaning, and spell it.
+3. Press OK to reveal the Chinese meaning; it is also read aloud. content, survey, decrease and conflict show two pronunciations.
+4. To spell, use ↑/↓ to choose a letter and OK to place it; a long ↓ changes rows and a long OK undoes.
+5. After spelling, ↑ chooses next, ↓ chooses study again, and OK confirms. The completion page appears after all 200 words.

@@ -1,0 +1,52 @@
+Slowly 系列 v2 交接（2026-12-05）
+==============================
+
+一、系列关系
+- Slowly 是系列 app。v1、v2、v3 是同一系列的不同分册，不是把 v1 原地改版覆盖。
+- v1.2 已发布为“慢慢来”（第一册），300 词，无中文语音，社区 revision 7634 仍 pending。
+- v2 是独立社区项目，用户分别下载；不替代 v1。
+- v2 应用名：慢慢来 · 释义有声；版本/分册：第二册。
+  完整标题：慢慢来 · 释义有声 · 第二册；英文标题统一 Slowly。
+- 标题不写词数；词数放简介、使用说明和系列文档。
+
+二、v2 内容（已定稿，待构建/机测）
+- 200 个 v1 之外的新词（999 词 DOCX 序号 332–557，考频 23→13），与 v1 零重叠，系列累计 500。
+- 4 个双读音词：content / survey / decrease / conflict；界面两行音标 + 每行词性/中文，
+  只有主读音有英文录音。
+- 词表：tools/wordbank/words.tsv（10 列）；C 词库：main/wordbank_data.c。
+- 进度键：progress_v2_200（300 bit 位图）；v2.1 共用。
+- 英文包：en-US-GuyNeural +0%，16 kHz IMA ADPCM，1,270,713 B。
+- 中文包：zh-CN-YunyangNeural -10%，16 kHz IMA ADPCM，2,026,387 B（storage 48.3%）。
+- 中文字体：1051 码位（tools/font_charset.txt 984 字符 + ASCII），14/16/20 px 已重生成。
+- 封面：主标题“慢慢来 · 释义有声”，副标题“第二册”（与主标题同色，字距 +2）；完成页“第二册 · v2.0”。
+- 中文揭示时自动播放一次；英文/中文互斥（起播停对方）。
+
+三、产物与构建
+- tools/build_release.ps1 -Edition v2 -Revision 0 产出：
+  dist/slowly-v2.0-app.bin / -full.bin / -storage.bin / .json。
+- storage 已在 main/CMakeLists.txt 注册为 flash 镜像，full 与 validate.sh --firmware
+  会包含并校验中文包。
+- 社区只发 full；app-only 只用于之后的小版本，语音变化时需同时刷 storage。
+- 已构建 v2.0（2026-12-05）：
+  app 2,507,984 B（SHA-256 9174B32B…26B5AE）
+  full 6,220,691 B（SHA-256 713D0C47…4A25153）
+  storage 2,026,387 B（SHA-256 3F0C46CC…C84BF474）
+  verify_firmware 与调试归档 PASS；./tools/validate.sh --firmware PASS；dist/slowly-v2.0.json 已生成。
+- 已烧录到 COM9（2026-12-05）：**最终发布版** full 6,220,691 B（SHA-256 713D0C47…4A25153），
+  写入哈希校验通过；启动日志确认 App v2.0、Audio=1 Voice=1 ZhVoice=1、storage 200 条语音；
+  从 0x400000 读回 2,026,387 B，SHA-256 与 dist/slowly-v2.0-storage.bin 完全一致。
+  临时“长按↑切四个双读音词”的测试固件已弃用，代码已移除。
+- 机测：启动/初始化/存储 PASS；封面副标题按反馈调整后已重刷；按键流程、双读音行、
+  中文语音听感、音频互斥仍需人工确认。
+
+四、当前缺口/待办
+1. 机测：按键流程、双读音行、中文语音听感、音频互斥、休眠。
+2. 发布：社区上传 full；source-url 用实际包含 v2 代码的公开地址。
+   公开仓库 https://github.com/vera-hlh/ai-passport 目前**没有** feature/slowly-v2 分支，
+   需要先建分支并推代码（git 写操作需单独授权）。
+3. 文档里 Edge TTS 许可仍按“原型资产”处理，正式商用前确认可再分发音源。
+
+五、不要做
+- 不要改 apps/slowly（v1.2，revision 7634 pending）。
+- v2 目录没有 .git，不要执行 git 写操作。
+- 未经确认不要构建、烧录、发布。
